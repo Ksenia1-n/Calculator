@@ -37,4 +37,20 @@ public class Rectangle {
         // Диаметр = диагональ прямоугольника
         return Math.PI * diagonal();
     }
+    public double inscribedCircleRadius() {
+        // Радиус вписанной окружности существует только для квадрата
+        if (Math.abs(a - b) > 1e-9) {
+            throw new IllegalStateException("Вписанная окружность существует только для квадрата");
+        }
+        return a / 2.0;
+    }
+
+    public boolean isSquare() {
+        return Math.abs(a - b) < 1e-9;
+    }
+
+    @Override
+    public String toString() {
+        return String.format("Прямоугольник: a = %.2f, b = %.2f", a, b);
+    }
 }
