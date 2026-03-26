@@ -95,3 +95,28 @@ public class ConsoleUI {
         System.out.printf("(Формула: √(%.2f² + %.2f²))\n", 
             currentRectangle.getA(), currentRectangle.getB());
     }
+    private void showCircumscribedCircle() {
+        double diagonal = currentRectangle.diagonal();
+        double result = Math.PI * diagonal;
+        System.out.printf("\nДлина описанной окружности = %.2f\n", result);
+        System.out.printf("(Формула: π · d, где d = %.2f)\n", diagonal);
+    }
+    
+    private void showInscribedCircle() {
+        if (isSquare()) {
+            double radius = currentRectangle.inscribedCircleRadius();
+            System.out.printf("\nРадиус вписанной окружности = %.2f\n", radius);
+            System.out.printf("(Формула: min(%.2f, %.2f) / 2)\n", 
+                currentRectangle.getA(), currentRectangle.getB());
+        } else {
+            System.out.println("\nВписанная окружность существует только для квадрата!");
+            System.out.printf("(a = %.2f, b = %.2f, разница = %.6f)\n", 
+                currentRectangle.getA(), currentRectangle.getB(),
+                Math.abs(currentRectangle.getA() - currentRectangle.getB()));
+        }
+    }
+    
+    private boolean isSquare() {
+        return Math.abs(currentRectangle.getA() - currentRectangle.getB()) < EPS;
+    }
+}
