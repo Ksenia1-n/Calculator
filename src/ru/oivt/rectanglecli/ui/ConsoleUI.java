@@ -89,4 +89,9 @@ public class ConsoleUI {
         System.out.printf("(Формула: %.2f · %.2f)\n", 
             currentRectangle.getA(), currentRectangle.getB());
     }
-}
+    private void showDiagonal() {
+        double result = currentRectangle.diagonal();
+        System.out.printf("\nДиагональ = %.2f\n", result);
+        System.out.printf("(Формула: √(%.2f² + %.2f²))\n", 
+            currentRectangle.getA(), currentRectangle.getB());
+    }
