@@ -48,4 +48,11 @@ public class ConsoleUI {
         currentRectangle = new Rectangle(a, b);
         System.out.printf("Создан прямоугольник: a = %.2f, b = %.2f\n\n", a, b);
     }
+    private void printMenu() {
+        System.out.println("--- МЕНЮ ---");
+        System.out.println("1. Периметр");
+        System.out.println("2. Площадь");
+        System.out.println("7. Выход");
+        System.out.println("------------");
+    }
 }
