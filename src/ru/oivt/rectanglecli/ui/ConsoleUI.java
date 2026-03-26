@@ -9,7 +9,7 @@ import java.util.Scanner;
 public class ConsoleUI {
     private Scanner scanner;
     private Rectangle currentRectangle;
-    private boolean isRunning;
+    private boolean isRunning;  
     
     public void run() {
         scanner = new Scanner(System.in);
@@ -18,7 +18,7 @@ public class ConsoleUI {
         printHeader();
         inputRectangle();
         
-       
+        // Главный цикл программы
         while (isRunning) {
             printMenu();
             int choice = InputUtils.readInt(scanner, "Ваш выбор (1-7): ", 1, 7);
@@ -28,7 +28,6 @@ public class ConsoleUI {
         System.out.println("\nДо свидания!");
         scanner.close();
     }
-  
     
     private void printHeader() {
         System.out.println("\n=== КАЛЬКУЛЯТОР ПРЯМОУГОЛЬНИКА ===\n");
@@ -36,23 +35,52 @@ public class ConsoleUI {
     
     private void inputRectangle() {
         System.out.println("--- Ввод данных ---");
-        
-        
-  
-        double a = 5.0;  // временное значение
-        double b = 3.0;  // временное значение
-        
-        System.out.printf("Сторона a: %.2f (временное значение)\n", a);
-        System.out.printf("Сторона b: %.2f (временное значение)\n", b);
+        double a = InputUtils.readPositiveDouble(scanner, "Сторона a: ");
+        double b = InputUtils.readPositiveDouble(scanner, "Сторона b: ");
         
         currentRectangle = new Rectangle(a, b);
         System.out.printf("Создан прямоугольник: a = %.2f, b = %.2f\n\n", a, b);
     }
+    
     private void printMenu() {
         System.out.println("--- МЕНЮ ---");
         System.out.println("1. Периметр");
         System.out.println("2. Площадь");
         System.out.println("7. Выход");
         System.out.println("------------");
+    }
+    
+    private void handleChoice(int choice) {
+        switch (choice) {
+            case 1:
+                showPerimeter();
+                break;
+            case 2:
+                showArea();
+                break;
+            case 7:
+                isRunning = false;
+                return;  
+            default:
+                System.out.println("Неверный выбор. Попробуйте снова.");
+                return;  
+        }
+        
+     
+        InputUtils.pause(scanner);
+    }
+    
+    private void showPerimeter() {
+        double result = currentRectangle.perimeter();
+        System.out.printf("\nПериметр = %.2f\n", result);
+        System.out.printf("(Формула: 2·(%.2f + %.2f))\n", 
+            currentRectangle.getA(), currentRectangle.getB());
+    }
+    
+    private void showArea() {
+        double result = currentRectangle.area();
+        System.out.printf("\nПлощадь = %.2f\n", result);
+        System.out.printf("(Формула: %.2f · %.2f)\n", 
+            currentRectangle.getA(), currentRectangle.getB());
     }
 }
