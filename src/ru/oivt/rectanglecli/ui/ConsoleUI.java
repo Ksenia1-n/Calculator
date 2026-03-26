@@ -9,17 +9,26 @@ import java.util.Scanner;
 public class ConsoleUI {
     private Scanner scanner;
     private Rectangle currentRectangle;
+    private boolean isRunning;
     
     public void run() {
         scanner = new Scanner(System.in);
+        isRunning = true;  
         
         printHeader();
         inputRectangle();
         
-      
+       
+        while (isRunning) {
+            printMenu();
+            int choice = InputUtils.readInt(scanner, "Ваш выбор (1-7): ", 1, 7);
+            handleChoice(choice);
+        }
         
+        System.out.println("\nДо свидания!");
         scanner.close();
     }
+  
     
     private void printHeader() {
         System.out.println("\n=== КАЛЬКУЛЯТОР ПРЯМОУГОЛЬНИКА ===\n");
