@@ -9,7 +9,8 @@ import java.util.Scanner;
 public class ConsoleUI {
     private Scanner scanner;
     private Rectangle currentRectangle;
-    private boolean isRunning;  
+    private boolean isRunning;
+    private static final double EPS = 1e-9;
     
     public void run() {
         scanner = new Scanner(System.in);
