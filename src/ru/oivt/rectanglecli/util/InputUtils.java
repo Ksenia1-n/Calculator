@@ -23,6 +23,7 @@ public class InputUtils {
 
 	        }
      }
+     
      public static int readInt(Scanner sc, String prompt, int min, int max) {
     	    int value;
     	    while (true) {
@@ -41,4 +42,10 @@ public class InputUtils {
     	        }
     	    }
     	}
-}
+     
+     public static void pause(Scanner sc) {
+    	    System.out.print("\n⏎ Нажмите Enter для продолжения...");
+    	    sc.nextLine();
+    	}
+    	}
+    	     
