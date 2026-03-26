@@ -10,16 +10,14 @@ public class ConsoleUI {
     private Scanner scanner;
     private Rectangle currentRectangle;
     private boolean isRunning;
-    private static final double EPS = 1e-9;
-    
+    private static final double EPS = 1e-9;  
     public void run() {
         scanner = new Scanner(System.in);
-        isRunning = true;  
+        isRunning = true;
         
         printHeader();
         inputRectangle();
         
-        // Главный цикл программы
         while (isRunning) {
             printMenu();
             int choice = InputUtils.readInt(scanner, "Ваш выбор (1-7): ", 1, 7);
@@ -55,7 +53,6 @@ public class ConsoleUI {
         System.out.println("------------");
     }
     
-    
     private void handleChoice(int choice) {
         switch (choice) {
             case 1:
@@ -64,18 +61,31 @@ public class ConsoleUI {
             case 2:
                 showArea();
                 break;
+            case 3:
+                showDiagonal();
+                break;
+            case 4:
+                showCircumscribedCircle();
+                break;
+            case 5:
+                showInscribedCircle();
+                break;
+            case 6:
+                inputRectangle();  
+                return; 
             case 7:
                 isRunning = false;
-                return;  
+                return;
             default:
                 System.out.println("Неверный выбор. Попробуйте снова.");
-                return;  
+                return;
         }
         
-     
+
         InputUtils.pause(scanner);
     }
     
+    // Периметр
     private void showPerimeter() {
         double result = currentRectangle.perimeter();
         System.out.printf("\nПериметр = %.2f\n", result);
@@ -83,18 +93,23 @@ public class ConsoleUI {
             currentRectangle.getA(), currentRectangle.getB());
     }
     
+    // Площадь
     private void showArea() {
         double result = currentRectangle.area();
         System.out.printf("\nПлощадь = %.2f\n", result);
         System.out.printf("(Формула: %.2f · %.2f)\n", 
             currentRectangle.getA(), currentRectangle.getB());
     }
+    
+    // Диагональ
     private void showDiagonal() {
         double result = currentRectangle.diagonal();
         System.out.printf("\nДиагональ = %.2f\n", result);
         System.out.printf("(Формула: √(%.2f² + %.2f²))\n", 
             currentRectangle.getA(), currentRectangle.getB());
     }
+    
+    // Длина описанной окружности
     private void showCircumscribedCircle() {
         double diagonal = currentRectangle.diagonal();
         double result = Math.PI * diagonal;
@@ -102,6 +117,7 @@ public class ConsoleUI {
         System.out.printf("(Формула: π · d, где d = %.2f)\n", diagonal);
     }
     
+    // Радиус вписанной окружности
     private void showInscribedCircle() {
         if (isSquare()) {
             double radius = currentRectangle.inscribedCircleRadius();
@@ -109,13 +125,14 @@ public class ConsoleUI {
             System.out.printf("(Формула: min(%.2f, %.2f) / 2)\n", 
                 currentRectangle.getA(), currentRectangle.getB());
         } else {
-            System.out.println("\nВписанная окружность существует только для квадрата!");
+            System.out.println("\n⚠️ Вписанная окружность существует только для квадрата!");
             System.out.printf("(a = %.2f, b = %.2f, разница = %.6f)\n", 
                 currentRectangle.getA(), currentRectangle.getB(),
                 Math.abs(currentRectangle.getA() - currentRectangle.getB()));
         }
     }
     
+    // Проверка, является ли прямоугольник квадратом
     private boolean isSquare() {
         return Math.abs(currentRectangle.getA() - currentRectangle.getB()) < EPS;
     }
