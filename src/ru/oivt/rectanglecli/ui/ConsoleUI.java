@@ -1,0 +1,42 @@
+
+package ru.oivt.rectanglecli.ui;
+
+import ru.oivt.rectanglecli.model.Rectangle;
+import ru.oivt.rectanglecli.util.InputUtils;
+
+import java.util.Scanner;
+
+public class ConsoleUI {
+    private Scanner scanner;
+    private Rectangle currentRectangle;
+    
+    public void run() {
+        scanner = new Scanner(System.in);
+        
+        printHeader();
+        inputRectangle();
+        
+      
+        
+        scanner.close();
+    }
+    
+    private void printHeader() {
+        System.out.println("\n=== КАЛЬКУЛЯТОР ПРЯМОУГОЛЬНИКА ===\n");
+    }
+    
+    private void inputRectangle() {
+        System.out.println("--- Ввод данных ---");
+        
+        
+  
+        double a = 5.0;  // временное значение
+        double b = 3.0;  // временное значение
+        
+        System.out.printf("Сторона a: %.2f (временное значение)\n", a);
+        System.out.printf("Сторона b: %.2f (временное значение)\n", b);
+        
+        currentRectangle = new Rectangle(a, b);
+        System.out.printf("Создан прямоугольник: a = %.2f, b = %.2f\n\n", a, b);
+    }
+}
