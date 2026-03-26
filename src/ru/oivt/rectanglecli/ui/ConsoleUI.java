@@ -47,9 +47,14 @@ public class ConsoleUI {
         System.out.println("--- МЕНЮ ---");
         System.out.println("1. Периметр");
         System.out.println("2. Площадь");
+        System.out.println("3. Диагональ");
+        System.out.println("4. Длина описанной окружности");
+        System.out.println("5. Радиус вписанной окружности");
+        System.out.println("6. Новые параметры");
         System.out.println("7. Выход");
         System.out.println("------------");
     }
+    
     
     private void handleChoice(int choice) {
         switch (choice) {
